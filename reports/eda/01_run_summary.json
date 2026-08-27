@@ -28,7 +28,18 @@
   "n_leakage_high": 2,
   "n_leakage_review": 28,
   "n_watchlist": 62,
-  "n_warning_groups": 16,
+  "n_warning_groups": 20,
+  "slice_diagnostics": {
+    "target_source_split": "hit_fpd5, fpd5_status",
+    "n_exclusive_cols": 221,
+    "overlap_days": [
+      "2026-06-29",
+      "2026-06-30"
+    ],
+    "psi_measured": 105,
+    "psi_total": 330,
+    "psi_unmeasurable": 225
+  },
   "random_seed": 42,
   "config": {
     "target_col": "Y",

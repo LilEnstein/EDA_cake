@@ -15,6 +15,9 @@ reports/eda/
   01_feature_inventory.csv            # semantic type, role, suggested_action
   01_eda_warnings.csv                 # canh bao cho cac phase sau
   01_eda_watchlist.csv                # feature can review truoc khi modeling
+  01_unusable_proof.csv               # bang chung tho cho tung cot "vo dung"
+  01_slice_schema_matrix.csv          # do phu du lieu tung cot theo tung lat cat
+  01_recon_summary.html               # trang tong ket truc quan (self-contained)
   01_slice_target.csv                 # bad rate theo `dataset`
   01_slice_psi.csv                    # PSI giua cac lat cat `dataset`
   01_vintage_bad_rate.csv             # bad rate theo thang (moi cot datetime)
@@ -50,15 +53,24 @@ mot dataclass `ReconConfig` duy nhat - khong hard-code ten feature o bat ky dau.
 | Bad rate | 34.74% (140 bad / 263 good) |
 | Leakage `high` | 2 (`hit_fpd5`, `fpd5_status` - xac dinh `Y` gan nhu hoan hao) |
 | Unusable | 30 (16 all-missing + 14 constant) |
-| Schema drift | 217 feature lech missing rate > 20pp giua hai lat cat |
-| Distribution drift | 38 feature co PSI >= 0.25 |
+| Target khong dong nhat | `Y` o hai lat cat den tu hai nguon khac nhau |
+| Schema khong tuong thich | 221 cot chi ton tai o mot lat cat |
+| Distribution drift | 38/105 cot do duoc PSI co PSI >= 0.25 |
 | Watchlist | 62 feature can review truoc khi modeling |
 
 ### Canh bao quan trong nhat
 
-1. **Leakage**: `hit_fpd5` / `fpd5_status` la ket qua sau giai ngan, khong the
-   dung lam feature.
-2. **Hai lat cat khong dong nhat**: bad rate 42.22% (`set1`, thang 6) so voi
-   19.55% (`set2`, thang 7); hon mot nua so cot chi ton tai o mot lat cat.
-3. **p >> n**: 377 feature tren 403 quan sat - moi ket qua univariate deu co
-   variance rat cao.
+1. **Target khong cung mot dinh nghia**: o `set1` (thang 6), `Y` bang dung
+   `hit_fpd5` - khop 100%, 270/270 dong. O `set2` (thang 7), `hit_fpd5`,
+   `fpd5_status` va `is_matured` deu thieu TOAN BO nhung ca 133 dong van co nhan.
+   Nhan hai lat cat sinh ra tu hai nguon khac nhau -> bad rate tong hop 34.74%
+   va chenh lech 22.67pp deu khong dien giai duoc cho den khi data owner xac nhan.
+2. **Schema khong tuong thich**: `set1` co du lieu o 359/377 cot, `set2` chi 140.
+   221 cot chi ton tai o mot lat cat (ke ca `age`, `gender`, `disbursed_amount`).
+   Hai lat cat con chong lan 2 ngay (29-30/06) nen khong phai mot phep cat
+   thoi gian sach.
+3. **Diem mu khi do drift**: chi tinh duoc PSI cho 105/330 cot numeric. Voi 225
+   cot con lai, "khong co canh bao drift" nghia la "khong do duoc", khong phai
+   "on dinh".
+4. **p >> n**: 377 feature tren 403 quan sat (140 bad) - moi ket qua univariate
+   deu co variance rat cao.

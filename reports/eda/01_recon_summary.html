@@ -256,7 +256,7 @@ footer{
     Notebook <span class="mono">01_data_reconnaissance.ipynb</span> soi toàn bộ 377 cột của
     <span class="mono">cake_labelled_features.csv</span> và trả lời một câu hỏi duy nhất:
     <b>dữ liệu này có dùng được không, và chỗ nào không được?</b>
-    Nó chỉ quan sát — không chọn feature, không train model, không sửa một ô nào của dataset.
+    Nó chỉ quan sát — không chọn feature, không train model, không sửa một ô nào của dataset. Câu trả lời ngắn: <b>chưa dùng được, vì hai đợt dữ liệu không cùng một định nghĩa target.</b>
   </p>
   <div class="runline">
     <span><b>Input</b> data/cake_labelled_features.csv</span>
@@ -270,8 +270,8 @@ footer{
   <div class="stat"><div class="k">Kích thước</div><div class="v num">403×377</div><div class="n">dòng × cột, 1.54 MB</div></div>
   <div class="stat"><div class="k">Bad rate</div><div class="v num">34,74%</div><div class="n">140 bad / 263 good</div></div>
   <div class="stat is-crit"><div class="k">Rò rỉ nặng</div><div class="v num">2</div><div class="n">feature lộ đáp án</div></div>
-  <div class="stat is-crit"><div class="k">Vô dụng</div><div class="v num">30</div><div class="n">rỗng hoặc hằng số</div></div>
-  <div class="stat is-high"><div class="k">Lệch nguồn</div><div class="v num">217</div><div class="n">cột không ổn định</div></div>
+  <div class="stat is-crit"><div class="k">Target</div><div class="v num">2 nguồn</div><div class="n">nhãn không cùng định nghĩa</div></div>
+  <div class="stat is-crit"><div class="k">Lệch schema</div><div class="v num">221</div><div class="n">cột chỉ có ở một đợt</div></div>
   <div class="stat is-high"><div class="k">Watchlist</div><div class="v num">62</div><div class="n">cần review tay</div></div>
 </div>
 
@@ -300,8 +300,9 @@ footer{
 
     <div class="stage"><div class="no">03</div><div class="body">
       <h3>Tự phân loại từng cột</h3>
-      <p>Mỗi cột được gán một <i>semantic type</i> dựa trên nội dung chứ không dựa vào tên: số liên tục, số rời rạc, categorical, ngày giờ, text, chuỗi JSON, hằng số, rỗng — kèm nhãn phủ “gần-hằng-số”.</p>
-      <div class="out"><i>195 số rời rạc</i><i>136 số liên tục</i><i>16 rỗng</i><i>14 hằng số</i><i>9 categorical</i><i>5 datetime</i><i>2 JSON</i></div>
+      <p>Mỗi cột được gán một <i>semantic type</i> dựa trên nội dung chứ không dựa vào tên. Notebook in ra bảng luật đầy đủ, rồi <b>liệt kê hết từng cột một trong mỗi loại</b> — kèm số giá trị phân biệt, tỉ lệ thiếu và khoảng giá trị thật.</p>
+      <p><b>Ranh giới rời rạc / liên tục:</b> <span class="mono">n_unique ≤ 15</span> → rời rạc (cờ 0/1, biến đếm nhỏ, mã nhóm — bản chất là categorical dù lưu dạng số); <span class="mono">n_unique &gt; 15</span> → liên tục (điểm số, tỉ lệ, số ngày, số tiền). Có 92 cột nằm sát hai bên ngưỡng nên notebook in riêng chúng ra để tự đánh giá ngưỡng 15 có hợp lý không.</p>
+      <div class="out"><i>195 số rời rạc</i><i>136 số liên tục</i><i>16 rỗng</i><i>14 hằng số</i><i>9 categorical</i><i>5 datetime</i><i>2 JSON</i><i>+ bảng họ feature theo tiền tố</i></div>
     </div></div>
 
     <div class="stage"><div class="no">04</div><div class="body">
@@ -311,15 +312,17 @@ footer{
     </div></div>
 
     <div class="stage"><div class="no">05</div><div class="body">
-      <h3>Bắt các cột có vấn đề</h3>
-      <p>Hằng số, gần-hằng-số, cardinality cao, giống ID, giống ngày tháng, và nghi rò rỉ. Điểm quan trọng: <b>tín hiệu theo giá trị và tín hiệu theo tên cột được tách thành hai cột riêng</b> — tên cột một mình không đủ để loại một feature.</p>
-      <div class="out"><i>30 vô dụng</i><i>5 gần-hằng-số</i><i>19 cardinality cao</i><i>2 rò rỉ nặng</i></div>
+      <h3>Bắt các cột có vấn đề — kèm bằng chứng</h3>
+      <p>Với 30 cột “vô dụng”, notebook in bằng chứng thô cho <b>từng cột một</b>: <span class="mono">n_non_null</span>, <span class="mono">n_unique</span>, giá trị duy nhất, và cả <span class="mono">value_counts(dropna=False)</span> để tự kiểm chứng. Sau đó một cell <b>đếm lại từ đầu</b> và <span class="mono">assert</span> kết quả khớp.</p>
+      <p>Kết luận chỉ dựa trên hai phép đếm: <span class="mono">notna().sum() == 0</span> (rỗng) và <span class="mono">nunique() == 1</span> (hằng số) — không dính gì đến tên cột hay tín hiệu missing. Notebook còn in bảng đối chứng cho thấy nhóm chỉ khớp regex tên vẫn được <b>giữ lại</b>.</p>
+      <div class="out"><i>16 rỗng</i><i>14 hằng số</i><i>4 trong đó bằng chứng YẾU</i><i>0 cột bị loại vì tên</i></div>
     </div></div>
 
     <div class="stage"><div class="no">06</div><div class="body">
-      <h3>Đối chiếu hai lát cắt dữ liệu</h3>
-      <p>Cột <span class="mono">dataset</span> chia dữ liệu thành hai đợt. Notebook so ba thứ giữa chúng: bad rate, tỉ lệ thiếu của từng feature, và phân phối của từng feature numeric (PSI).</p>
-      <div class="out"><i>bad rate lệch 22,67 pp</i><i>217 cột lệch missing</i><i>38 cột PSI ≥ 0,25</i></div>
+      <h3>Truy vì sao dữ liệu bị chia đôi</h3>
+      <p>Trước khi so bất cứ chỉ số nào, notebook trả lời ba câu bằng chính dữ liệu: hai đợt phủ khoảng <b>thời gian</b> nào, có cùng <b>schema</b> không, và <span class="mono">Y</span> có cùng một <b>định nghĩa</b> không. Câu thứ ba lộ ra vấn đề nghiêm trọng nhất của cả dataset.</p>
+      <p>Sau đó mới đến phân tích chỉ số: kiểm định z hai tỉ lệ cho chênh lệch bad rate, ma trận schema, và báo cáo độ phủ của phép đo PSI.</p>
+      <div class="out"><i>chồng lấn 2 ngày</i><i>221 cột độc quyền</i><i>z=4,50 p&lt;0,00001</i><i>PSI chỉ đo được 105/330</i></div>
     </div></div>
 
     <div class="stage"><div class="no">07</div><div class="body">
@@ -379,39 +382,50 @@ footer{
   <div class="findings">
 
     <div class="card">
-      <span class="tag crit">Rò rỉ · nghiêm trọng</span>
-      <h3><span class="mono">hit_fpd5</span> và <span class="mono">fpd5_status</span> chính là đáp án</h3>
-      <p>Hai cột này tách <span class="mono">Y</span> gần như hoàn hảo. Mọi ô lệch đều bằng 0 — không phải feature tốt, mà là kết quả sau giải ngân bị lọt vào bảng.</p>
+      <span class="tag crit">Target · hai nguồn khác nhau</span>
+      <h3>Nhãn <span class="mono">Y</span> ở hai đợt không cùng một định nghĩa</h3>
+      <p>Ở đợt tháng 6, <span class="mono">Y</span> bằng đúng <span class="mono">hit_fpd5</span> — khớp 100%, không lệch một dòng. Ở đợt tháng 7, <span class="mono">hit_fpd5</span> thiếu <b>toàn bộ</b> nhưng <span class="mono">Y</span> vẫn có nhãn đủ 133 dòng.</p>
       <table class="xtab">
-        <thead><tr><th>hit_fpd5</th><th>Y = 0</th><th>Y = 1</th></tr></thead>
+        <thead><tr><th>Đợt</th><th>hit_fpd5</th><th>Y khớp</th></tr></thead>
         <tbody>
-          <tr><td>0</td><td class="hot">156</td><td class="zero">0</td></tr>
-          <tr><td>1</td><td class="zero">0</td><td class="hot">114</td></tr>
-          <tr><td>thiếu</td><td>107</td><td>26</td></tr>
+          <tr><td>set1 · tháng 6</td><td>270/270</td><td class="hot">100%</td></tr>
+          <tr><td>set2 · tháng 7</td><td class="zero">0/133</td><td class="zero">không đo được</td></tr>
         </tbody>
       </table>
-      <p class="why"><b>Phải làm gì:</b> loại khỏi feature pool. Model nào ăn hai cột này sẽ đạt AUC gần 1 khi test và sập hoàn toàn khi lên production.</p>
+      <p class="why"><b>Phải làm gì:</b> dừng modeling cho đến khi data owner xác nhận định nghĩa target của <i>từng đợt</i>. Nếu thật sự khác nhau thì không được gộp để train, và con số bad rate tổng hợp 34,74% là vô nghĩa. Đây cũng chính là hai cột rò rỉ ở section 4 — nhìn từ góc khác.</p>
     </div>
 
     <div class="card">
-      <span class="tag high">Lát cắt · không đồng nhất</span>
-      <h3>Đợt tháng 6 và tháng 7 là hai thế giới khác nhau</h3>
-      <p>Bad rate chênh 22,67 điểm phần trăm. Tệ hơn: 217 trên 377 cột có tỉ lệ thiếu lệch nhau quá 20 điểm — phần lớn nhóm <span class="mono">kq_*</span> và <span class="mono">lnk_*</span> chỉ tồn tại ở một đợt.</p>
+      <span class="tag crit">Schema · không tương thích</span>
+      <h3>221 cột chỉ tồn tại ở một đợt</h3>
+      <p>Đợt tháng 6 có dữ liệu ở 359/377 cột. Đợt tháng 7 chỉ có <b>140</b>. Toàn bộ các họ <span class="mono">kq_</span>, <span class="mono">af_</span>, <span class="mono">karma_</span>, <span class="mono">afup_</span>, <span class="mono">lnk_</span> vắng mặt hoàn toàn ở đợt sau — kể cả <span class="mono">age</span>, <span class="mono">gender</span> và <span class="mono">disbursed_amount</span>.</p>
       <div class="minibars">
-        <div class="mb"><div class="lbl"><span>set1 · tháng 6 · n=270</span><b>42,22%</b></div>
-          <div class="track"><div class="fill" style="width:42.22%"></div></div></div>
-        <div class="mb"><div class="lbl"><span>set2 · tháng 7 · n=133</span><b>19,55%</b></div>
-          <div class="track"><div class="fill" style="width:19.55%"></div></div></div>
-        <div class="mb cool"><div class="lbl"><span>Cột lệch tỉ lệ thiếu &gt; 20 pp</span><b>217 / 377</b></div>
-          <div class="track"><div class="fill" style="width:57.6%"></div></div></div>
+        <div class="mb cool"><div class="lbl"><span>set1 · cột có dữ liệu</span><b>359 / 377</b></div>
+          <div class="track"><div class="fill" style="width:95.2%"></div></div></div>
+        <div class="mb"><div class="lbl"><span>set2 · cột có dữ liệu</span><b>140 / 377</b></div>
+          <div class="track"><div class="fill" style="width:37.1%"></div></div></div>
       </div>
-      <p class="why"><b>Phải làm gì:</b> stratify theo lát cắt khi split, cân nhắc dùng đợt mới nhất làm OOT, và chỉ giữ feature có mặt ở mọi đợt sẽ deploy.</p>
+      <p class="why"><b>Phải làm gì:</b> xác định tập cột <b>giao nhau</b> giữa mọi đợt sẽ deploy và chỉ modeling trên tập đó — hoặc tách hẳn thành hai bài toán riêng.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag high">Đo lường · điểm mù</span>
+      <h3>PSI chỉ đo được 105 trên 330 cột</h3>
+      <p>PSI cần cả hai đợt cùng có dữ liệu. 225 cột không đủ điều kiện nên bị loại khỏi bảng. Với những cột đó, <b>“không có cảnh báo drift” nghĩa là “không đo được”, không phải “ổn định”</b>.</p>
+      <p>Hai đợt còn chồng lấn 2 ngày (29 và 30 tháng 6) — nên đây không phải một phép cắt thời gian sạch, và không thể dùng thẳng đợt sau làm OOT.</p>
+      <div class="minibars">
+        <div class="mb cool"><div class="lbl"><span>Đo được PSI</span><b>105</b></div>
+          <div class="track"><div class="fill" style="width:31.8%"></div></div></div>
+        <div class="mb"><div class="lbl"><span>Không đo được</span><b>225</b></div>
+          <div class="track"><div class="fill" style="width:68.2%"></div></div></div>
+      </div>
+      <p class="why"><b>Phải làm gì:</b> trong 105 cột đo được, 38 cột có PSI ≥ 0,25 — nặng nhất là <span class="mono">GRAPH_score</span> với PSI 4,77, mức gần như hai phân phối không liên quan gì đến nhau.</p>
     </div>
 
     <div class="card">
       <span class="tag high">Cỡ mẫu · p ≫ n</span>
       <h3>Nhiều cột gần bằng số dòng</h3>
-      <p>377 feature trên 403 quan sát, trong đó chỉ 140 là bad. Mọi thống kê univariate — IV, WOE, AUC từng biến — đều có phương sai rất lớn ở cỡ mẫu này.</p>
+      <p>377 feature trên 403 quan sát, trong đó chỉ 140 là bad. Chênh lệch bad rate giữa hai đợt có ý nghĩa thống kê (z = 4,50; p &lt; 0,00001; KTC 95% = [13,7 pp, 31,6 pp]) — nhưng ý nghĩa thống kê chỉ nói hai con số <i>khác nhau thật</i>, không nói chúng <i>đo cùng một thứ</i>.</p>
       <div class="ratio">
         <span class="a num">377</span><span class="op">feature ／</span><span class="b num">403</span>
       </div>
@@ -428,9 +442,9 @@ footer{
 <section>
   <div class="head">
     <div class="kicker">Section 9 của notebook</div>
-    <h2>Toàn bộ 16 nhóm cảnh báo</h2>
+    <h2>Toàn bộ 20 nhóm cảnh báo</h2>
     <p>Bảng này được sinh tự động từ <span class="mono">01_data_quality.csv</span>, xếp theo mức nghiêm trọng.
-      Hai dòng cuối nhóm <span class="mono">high</span> là cảnh báo ở cấp toàn bộ dataset, không gắn với feature cụ thể.</p>
+      Các dòng ghi <span class="mono">dataset</span> ở cột “Số cột” là cảnh báo ở cấp toàn bộ dataset, không gắn với feature cụ thể.</p>
   </div>
 
   <div class="tablewrap">
@@ -442,6 +456,10 @@ footer{
         <tr class="s-crit"><td class="sev"><span class="chip crit">critical</span></td><td class="cat">unusable</td><td class="cnt">16</td><td class="what">Cột thiếu 100% giá trị — hoàn toàn rỗng.</td><td class="act">Bỏ; đồng thời kiểm tra pipeline upstream vì sao cột tồn tại mà không có dữ liệu.</td></tr>
         <tr class="s-crit"><td class="sev"><span class="chip crit">critical</span></td><td class="cat">unusable</td><td class="cnt">14</td><td class="what">Cột chỉ có đúng một giá trị duy nhất.</td><td class="act">Bỏ; xác nhận không phải lỗi ETL làm mất biến thiên.</td></tr>
         <tr class="s-crit"><td class="sev"><span class="chip crit">critical</span></td><td class="cat">leakage</td><td class="cnt">2</td><td class="what">Phân biệt target gần như hoàn hảo, hoặc tên cột mang nghĩa hậu-kết-quả. Rất có thể được ghi nhận <b>sau</b> thời điểm chấm điểm.</td><td class="act">Xác minh timeline sinh dữ liệu; loại khỏi feature pool nếu không chứng minh được là available-at-decision-time.</td></tr>
+        <tr class="s-crit"><td class="sev"><span class="chip crit">critical</span></td><td class="cat">target_definition</td><td class="cnt"><em>dataset</em></td><td class="what"><b>Target không cùng một định nghĩa giữa hai đợt.</b> <span class="mono">hit_fpd5</span> và <span class="mono">fpd5_status</span> xác định <span class="mono">Y</span> hoàn hảo ở đợt tháng 6 nhưng thiếu 100% ở đợt tháng 7 — nhãn hai đợt sinh ra từ hai nguồn khác nhau.</td><td class="act">Dừng modeling cho đến khi data owner xác nhận định nghĩa target của từng đợt. Nếu khác nhau thì không được gộp để train.</td></tr>
+        <tr class="s-crit"><td class="sev"><span class="chip crit">critical</span></td><td class="cat">schema_incompatible</td><td class="cnt"><em>dataset</em></td><td class="what">221 cột (59% tổng số) chỉ tồn tại ở một đợt, rỗng 100% ở đợt còn lại. Hai đợt không dùng chung một schema.</td><td class="act">Xác định tập cột giao nhau giữa mọi đợt sẽ deploy và chỉ modeling trên tập đó; hoặc tách thành hai bài toán riêng.</td></tr>
+        <tr class="s-high"><td class="sev"><span class="chip high">high</span></td><td class="cat">slice_time_overlap</td><td class="cnt"><em>dataset</em></td><td class="what">Hai đợt chồng lấn thời gian ở 2 ngày (29 và 30 tháng 6) — không phải một phép cắt thời gian sạch.</td><td class="act">Xử lý vùng chồng lấn trước khi dùng đợt mới nhất làm OOT, nếu không train và test sẽ dùng chung một khoảng thời gian.</td></tr>
+        <tr class="s-high"><td class="sev"><span class="chip high">high</span></td><td class="cat">drift_blind_spot</td><td class="cnt"><em>dataset</em></td><td class="what">Chỉ đo được PSI cho 105/330 cột numeric; 225 cột không so sánh được vì thiếu dữ liệu ở một đợt.</td><td class="act">Không diễn giải số lượng cảnh báo drift như thể đã phủ toàn bộ; báo cáo rõ phần không đo được.</td></tr>
         <tr class="s-high"><td class="sev"><span class="chip high">high</span></td><td class="cat">schema_drift</td><td class="cnt">217</td><td class="what">Tỉ lệ thiếu lệch quá 20 điểm phần trăm giữa hai lát cắt — nguồn dữ liệu không ổn định.</td><td class="act">Xác định đợt nào thiếu nguồn; chỉ dùng feature có mặt ở mọi đợt sẽ deploy.</td></tr>
         <tr class="s-high"><td class="sev"><span class="chip high">high</span></td><td class="cat">distribution_drift</td><td class="cnt">38</td><td class="what">PSI ≥ 0,25 giữa hai lát cắt — phân phối thay đổi mạnh. Nặng nhất là <span class="mono">GRAPH_score</span> với PSI 4,77.</td><td class="act">Tìm nguyên nhân (đổi logic thu thập hay đổi tập khách hàng) trước khi gộp dữ liệu.</td></tr>
         <tr class="s-high"><td class="sev"><span class="chip high">high</span></td><td class="cat">leakage_review</td><td class="cnt">28</td><td class="what">Có ít nhất một tín hiệu rò rỉ yếu — tên cột khả nghi, hoặc tỉ lệ thiếu lệch theo target.</td><td class="act">Review thủ công với data owner trước khi đưa vào modeling.</td></tr>
@@ -525,18 +543,26 @@ footer{
 <section>
   <div class="head">
     <div class="kicker">Còn lại</div>
-    <h2>Một câu hỏi và một việc đang tắc</h2>
+    <h2>Một câu hỏi chặn đường và một việc đang tắc</h2>
   </div>
 
   <div style="display:flex; flex-direction:column; gap:18px">
 
-    <div class="callout">
-      <h3>Cần bạn xác nhận với data owner: định nghĩa target</h3>
-      <p>Cột <span class="mono">is_matured</span> là hằng số — chỉ có giá trị <code>1.0</code>, phần còn lại là NaN.
-        Nhưng 133 dòng có <span class="mono">is_matured</span> rỗng <b>vẫn được gán nhãn</b> Y (107 good, 26 bad).
-        Nói cách khác, một phần ba dữ liệu có nhãn mà chưa rõ đã đủ cửa sổ quan sát hay chưa.</p>
-      <p>Notebook đã flag cột này vào nhóm <span class="mono">leakage_review</span>, nhưng đây là câu hỏi nghiệp vụ,
-        không phải câu hỏi thống kê. <b>Con số bad rate 34,74% chỉ đáng tin sau khi bạn làm rõ điểm này.</b></p>
+    <div class="callout blocked">
+      <h3>Cần data owner trả lời trước khi làm bất cứ gì tiếp theo</h3>
+      <p>Notebook đã chứng minh được bằng dữ liệu: ở đợt tháng 6, <span class="mono">Y</span> bằng đúng
+        <span class="mono">hit_fpd5</span> (khớp 100%, 270/270 dòng). Ở đợt tháng 7,
+        <span class="mono">hit_fpd5</span>, <span class="mono">fpd5_status</span> và
+        <span class="mono">is_matured</span> đều thiếu <b>toàn bộ</b> — nhưng cả 133 dòng vẫn có nhãn
+        <span class="mono">Y</span>.</p>
+      <p>Vậy nhãn của đợt tháng 7 đến từ đâu? Ba khả năng, dẫn tới ba hướng xử lý hoàn toàn khác nhau:</p>
+      <ol class="steps">
+        <li><b>Cùng định nghĩa FPD5, cột outcome chỉ chưa được join.</b> → chờ dữ liệu, đừng train vội.</li>
+        <li><b>Định nghĩa khác</b> (cửa sổ ngắn hơn, hoặc nhãn tạm). → không được gộp hai đợt để train.</li>
+        <li><b>Đợt tháng 7 chưa đủ thời gian quan sát</b> nên nhãn là dự đoán, không phải kết quả. → bad rate 19,55% là chặn dưới, không phải giá trị thật.</li>
+      </ol>
+      <p>Chừng nào chưa có câu trả lời thì <b>bad rate tổng hợp 34,74% và chênh lệch 22,67 pp đều không diễn giải được</b>,
+        vì chúng cộng gộp hai đại lượng khác nhau.</p>
     </div>
 
     <div class="callout blocked">
