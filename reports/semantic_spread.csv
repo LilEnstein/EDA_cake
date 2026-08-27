@@ -1,0 +1,14 @@
+semantic,n_features,n_tiers_spanned,missing_pct_min,missing_pct_max,missing_pct_range,tiers,single_source
+Anti-fraud,11,4,43.0,90.0,47.0,"M43, M52, M88, M90+",False
+Blacklist,3,2,96.5,99.0,2.5,"M95+, M99",False
+KQ,4,1,33.0,33.0,0.0,M33,True
+KQC,2,1,35.0,35.0,0.0,M33,True
+PDL,4,1,95.0,96.0,1.0,M95+,True
+Phone identity,3,1,91.0,91.0,0.0,M90+,True
+Karma,5,1,12.0,12.0,0.0,M12,True
+Network,3,1,57.0,57.0,0.0,M56,True
+Rejection,2,1,0.0,0.0,0.0,M0,True
+Enquiry,3,1,0.0,0.0,0.0,M0,True
+Identity match,2,1,56.0,56.0,0.0,M56,True
+Device/UA,3,1,77.0,77.0,0.0,M77,True
+Cross-family aggregate,1,1,0.0,0.0,0.0,M0,True

@@ -1,0 +1,47 @@
+feature,missing_pct,missing_tier,shape,shape_evidence,shape_agrees,semantic,n_unique,coverage_n,usability
+flag_rej_hit,0.0,M0,Binary,name+values,True,Rejection,2,40000,core
+rej_cnt_365d,0.0,M0,Temporal count,name(window)+values(count),True,Rejection,40,40000,core
+enq_30d,0.0,M0,Temporal count,name(window)+values(count),True,Enquiry,8,40000,core
+enq_365d,0.0,M0,Temporal count,name(window)+values(count),True,Enquiry,37,40000,core
+enq_90d,0.0,M0,Temporal count,name(window)+values(count),True,Enquiry,16,40000,core
+n_flags,0.0,M0,Count,name+values,True,Cross-family aggregate,19,40000,core
+k_ev_30d,12.0,M12,Temporal count,name(window)+values(count),True,Karma,8,35200,core
+k_ev_365d,12.0,M12,Temporal count,name(window)+values(count),True,Karma,36,35200,core
+k_ev_90d,12.0,M12,Temporal count,name(window)+values(count),True,Karma,14,35200,core
+karma_num_org,12.0,M12,Count,name+values,True,Karma,13,35200,core
+karma_score,12.0,M12,Score,name+values,True,Karma,35200,35200,core
+kqc_n_30d,35.0,M33,Temporal count,name(window)+values(count),True,KQC,7,26000,core
+kqc_score_pct,35.0,M33,Score,name+values,True,KQC,26000,26000,core
+kq_n_30d,33.0,M33,Temporal count,name(window)+values(count),True,KQ,7,26800,core
+kq_n_365d,33.0,M33,Temporal count,name(window)+values(count),True,KQ,36,26800,core
+kq_n_90d,33.0,M33,Temporal count,name(window)+values(count),True,KQ,13,26800,core
+kq_num_org,33.0,M33,Count,name+values,True,KQ,13,26800,core
+af_scoring_n_30d,43.0,M43,Temporal count,name(window)+values(count),True,Anti-fraud,8,22800,conditional
+af_scoring_num_org,43.0,M43,Count,name+values,True,Anti-fraud,13,22800,conditional
+af_scoring_percentile,43.0,M43,Score,name+values,True,Anti-fraud,22800,22800,conditional
+af_antifraud_n_90d,52.0,M52,Temporal count,name(window)+values(count),True,Anti-fraud,13,19200,conditional
+af_antifraud_num_org,52.0,M52,Count,name+values,True,Anti-fraud,13,19200,conditional
+afc_num_org,52.0,M52,Count,name+values,True,Anti-fraud,13,19200,conditional
+lnk_deg_30d,57.0,M56,Temporal count,name(window)+values(count),True,Network,6,17200,conditional
+lnk_num_org,57.0,M56,Count,name+values,True,Network,13,17200,conditional
+nc_deg_90d,57.0,M56,Temporal count,name(window)+values(count),True,Network,13,17200,conditional
+M2I_idmatched_proc,56.0,M56,Technical/ID,name+values,True,Identity match,17440,17600,conditional
+M2I_idmatched_score,56.0,M56,Score,name+values,True,Identity match,17600,17600,conditional
+ua_chrome_major,77.0,M77,Technical/ID,name+values,True,Device/UA,9152,9200,sparse
+ua_is_mobile,77.0,M77,Binary,name+values,True,Device/UA,2,9200,sparse
+ua_os_version,77.0,M77,Technical/ID,name+values,True,Device/UA,9161,9200,sparse
+ANTIFRAUD_ins_n_30d,88.0,M88,Temporal count,name(window)+values(count),True,Anti-fraud,6,4800,sparse
+ANTIFRAUD_ins_numOrg,88.0,M88,Count,name+values,True,Anti-fraud,13,4800,sparse
+ANTIFRAUD_percentile,88.0,M88,Score,name+values,True,Anti-fraud,4800,4800,sparse
+afup_flag,91.0,M90+,Binary,name+values,True,Phone identity,2,3600,rare_event
+afup_hit_30d,91.0,M90+,Temporal count,name(window)+values(count),True,Phone identity,7,3600,rare_event
+afup_num_org,91.0,M90+,Count,name+values,True,Phone identity,12,3600,rare_event
+af_credit_n_90d,90.0,M90+,Temporal count,name(window)+values(count),True,Anti-fraud,11,4000,rare_event
+af_credit_num_org,90.0,M90+,Count,name+values,True,Anti-fraud,13,4000,rare_event
+bl_pdl_maxdpd,95.0,M95+,Count,name+values,True,PDL,14,2000,rare_event
+bl_pdl_num_org,95.0,M95+,Count,name+values,True,PDL,12,2000,rare_event
+k_npdl_n_90d,96.0,M95+,Temporal count,name(window)+values(count),True,PDL,10,1600,rare_event
+kg_pdl_maxdpd,96.0,M95+,Count,name+values,True,PDL,13,1600,rare_event
+bl_hit_flag,96.5,M95+,Binary,name+values,True,Blacklist,2,1400,rare_event
+BLACKLIST_fe_batch_id,99.0,M99,Technical/ID,name+values,True,Blacklist,400,400,drop_candidate
+BLACKLIST_fe_src,99.0,M99,Technical/ID,name+values,True,Blacklist,400,400,drop_candidate

@@ -1,0 +1,12 @@
+missing_tier,n_features,n_missing_blocks,largest_block_size,largest_block_share,structural,families_in_tier,block_representative
+M0,6,1,6,100.0,True,"Cross-family aggregate, Enquiry, Rejection",flag_rej_hit
+M12,5,1,5,100.0,True,Karma,k_ev_30d
+M33,6,2,4,66.66666666666667,False,"KQ, KQC",kq_n_30d
+M43,3,1,3,100.0,True,Anti-fraud,af_scoring_n_30d
+M52,3,1,3,100.0,True,Anti-fraud,af_antifraud_n_90d
+M56,5,2,3,60.0,False,"Identity match, Network",lnk_deg_30d
+M77,3,1,3,100.0,True,Device/UA,ua_chrome_major
+M88,3,1,3,100.0,True,Anti-fraud,ANTIFRAUD_ins_n_30d
+M90+,5,2,3,60.0,False,"Anti-fraud, Phone identity",afup_flag
+M95+,5,3,2,40.0,False,"Blacklist, PDL",bl_pdl_maxdpd
+M99,2,1,2,100.0,True,Blacklist,BLACKLIST_fe_batch_id

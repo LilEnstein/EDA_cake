@@ -1,0 +1,6 @@
+feature,missing_tier,shape,semantic,verdict,reasons
+M2I_idmatched_proc,M56,Technical/ID,Identity match,review,identifier-like cardinality (no predictive content)
+ua_chrome_major,M77,Technical/ID,Device/UA,review,identifier-like cardinality (no predictive content)
+ua_os_version,M77,Technical/ID,Device/UA,review,identifier-like cardinality (no predictive content)
+BLACKLIST_fe_batch_id,M99,Technical/ID,Blacklist,review,identifier-like cardinality (no predictive content); M99 tier: <1% coverage
+BLACKLIST_fe_src,M99,Technical/ID,Blacklist,review,identifier-like cardinality (no predictive content); M99 tier: <1% coverage
