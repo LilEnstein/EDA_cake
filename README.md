@@ -16,13 +16,14 @@ reports/eda/
   01_eda_warnings.csv                 # canh bao cho cac phase sau
   01_eda_watchlist.csv                # feature can review truoc khi modeling
   01_unusable_proof.csv               # bang chung tho cho tung cot "vo dung"
+  01_discrete_features.csv            # khao sat rieng 195 bien roi rac (195 x 47)
   01_slice_schema_matrix.csv          # do phu du lieu tung cot theo tung lat cat
   01_recon_summary.html               # trang tong ket truc quan (self-contained)
   01_slice_target.csv                 # bad rate theo `dataset`
   01_slice_psi.csv                    # PSI giua cac lat cat `dataset`
   01_vintage_bad_rate.csv             # bad rate theo thang (moi cot datetime)
   01_run_summary.json                 # config + version + so lieu tong hop cua lan chay
-  figures/                            # 6 bieu do PNG
+  figures/                            # 11 bieu do PNG
 ```
 
 ## Chay lai
@@ -57,6 +58,7 @@ mot dataclass `ReconConfig` duy nhat - khong hard-code ten feature o bat ky dau.
 | Schema khong tuong thich | 221 cot chi ton tai o mot lat cat |
 | Distribution drift | 38/105 cot do duoc PSI co PSI >= 0.25 |
 | Watchlist | 62 feature can review truoc khi modeling |
+| Bien roi rac | 195 (52% so cot); 75 nhi phan; PSI chi do duoc 60 |
 
 ### Canh bao quan trong nhat
 
