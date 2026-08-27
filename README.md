@@ -17,13 +17,19 @@ reports/eda/
   01_eda_watchlist.csv                # feature can review truoc khi modeling
   01_unusable_proof.csv               # bang chung tho cho tung cot "vo dung"
   01_discrete_features.csv            # khao sat rieng 195 bien roi rac (195 x 47)
+  01_type_numeric.csv                 # 136 bien lien tuc: skew, kurtosis, outlier IQR, PSI
+  01_type_categorical.csv             # 9 bien categorical: nhan, Cramer's V, loi ma hoa
+  01_type_datetime.csv                # 5 cot thoi gian: pham vi, lo hong, ngay tuong lai
+  01_type_json.csv                    # 2 cot JSON: muc cot
+  01_type_json_keys.csv               # 26 khoa flatten tu JSON: muc tung khoa
+  01_type_empty_constant.csv          # 30 cot chet: support theo tung lat cat
   01_slice_schema_matrix.csv          # do phu du lieu tung cot theo tung lat cat
   01_recon_summary.html               # trang tong ket truc quan (self-contained)
   01_slice_target.csv                 # bad rate theo `dataset`
   01_slice_psi.csv                    # PSI giua cac lat cat `dataset`
   01_vintage_bad_rate.csv             # bad rate theo thang (moi cot datetime)
   01_run_summary.json                 # config + version + so lieu tong hop cua lan chay
-  figures/                            # 11 bieu do PNG
+  figures/                            # 18 bieu do PNG
 ```
 
 ## Chay lai
@@ -59,6 +65,9 @@ mot dataclass `ReconConfig` duy nhat - khong hard-code ten feature o bat ky dau.
 | Distribution drift | 38/105 cot do duoc PSI co PSI >= 0.25 |
 | Watchlist | 62 feature can review truoc khi modeling |
 | Bien roi rac | 195 (52% so cot); 75 nhi phan; PSI chi do duoc 60 |
+| Bien lien tuc | 136; 46 bien co abs(skew) > 3; PSI chi do duoc 71 |
+| Loi ma hoa categorical | 3 (ma hoa trung lap, nhan thay the missing, nhan gop 93.7%) |
+| Khoa JSON chua dung | 26 (sau toi 3 cap, 5 khoa phu >= 90%) |
 
 ### Canh bao quan trong nhat
 

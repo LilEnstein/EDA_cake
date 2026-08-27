@@ -1,0 +1,3 @@
+﻿feature_name,n_dong_co_payload,n_parse_thanh_cong,n_parse_that_bai,n_payload_khac_nhau,n_khoa_tim_duoc,do_sau_toi_da,missing_rate
+blacklist_raw,270,270,0,3,3,2,0.33002481389578164
+antifraud_raw,270,270,0,238,23,3,0.33002481389578164

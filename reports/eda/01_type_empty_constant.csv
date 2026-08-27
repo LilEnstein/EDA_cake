@@ -1,0 +1,31 @@
+﻿feature_name,ket_luan,n_non_null,n_missing,n_unique,gia_tri_duy_nhat,do_manh_bang_chung,phep_kiem_chung,n_non_null__set1_cake_june_disbursed,n_non_null__set2_cake_july_disbursed,ho_feature,chi_co_o_mot_lat_cat
+UTM_Campaign,empty,0,403,0,,chac chan,df['UTM_Campaign'].notna().sum() == 0,0,0,UTM,False
+BLACKLIST_fe_batch_phone,constant,1,402,1,3.0,YEU (chi 1 quan sat),df['BLACKLIST_fe_batch_phone'].nunique(dropna=True) == 1,1,0,BLACKLIST,True
+BLACKLIST_pdl_label_phone,constant,14,389,1,0.0,YEU (chi 14 quan sat),df['BLACKLIST_pdl_label_phone'].nunique(dropna=True) == 1,12,2,BLACKLIST,False
+BLACKLIST_pdl_reject_id,constant,71,332,1,0.0,chac chan,df['BLACKLIST_pdl_reject_id'].nunique(dropna=True) == 1,63,8,BLACKLIST,False
+BLACKLIST_pdl_reject_phone,constant,52,351,1,0.0,chac chan,df['BLACKLIST_pdl_reject_phone'].nunique(dropna=True) == 1,46,6,BLACKLIST,False
+tmp32,constant,403,0,1,999.0,chac chan,df['tmp32'].nunique(dropna=True) == 1,270,133,tmp32,False
+is_matured,constant,270,133,1,1.0,chac chan,df['is_matured'].nunique(dropna=True) == 1,270,0,is,True
+BLACKLIST_isrejected,constant,75,328,1,0.0,chac chan,df['BLACKLIST_isrejected'].nunique(dropna=True) == 1,66,9,BLACKLIST,False
+UserScore_brief_cb,empty,0,403,0,,chac chan,df['UserScore_brief_cb'].notna().sum() == 0,0,0,UserScore,False
+UserScore_brief_cy,empty,0,403,0,,chac chan,df['UserScore_brief_cy'].notna().sum() == 0,0,0,UserScore,False
+BLACKLIST_all,constant,3,400,1,1.0,YEU (chi 3 quan sat),df['BLACKLIST_all'].nunique(dropna=True) == 1,2,1,BLACKLIST,False
+COMBINE_type_ismissing,constant,270,133,1,0.0,chac chan,df['COMBINE_type_ismissing'].nunique(dropna=True) == 1,270,0,COMBINE,True
+COMBINE_year_ismissing,constant,270,133,1,0.0,chac chan,df['COMBINE_year_ismissing'].nunique(dropna=True) == 1,270,0,COMBINE,True
+kqc_kata,constant,270,133,1,0.0,chac chan,df['kqc_kata'].nunique(dropna=True) == 1,270,0,kqc,True
+lnk_id_prior_loans,constant,270,133,1,0.0,chac chan,df['lnk_id_prior_loans'].nunique(dropna=True) == 1,270,0,lnk,True
+lnk_phone_prior_loans,constant,270,133,1,0.0,chac chan,df['lnk_phone_prior_loans'].nunique(dropna=True) == 1,270,0,lnk,True
+lnk_phone_prior_ids,constant,270,133,1,0.0,chac chan,df['lnk_phone_prior_ids'].nunique(dropna=True) == 1,270,0,lnk,True
+MHIT_hit_tag,empty,0,403,0,,chac chan,df['MHIT_hit_tag'].notna().sum() == 0,0,0,MHIT,False
+TCN_date_diff,empty,0,403,0,,chac chan,df['TCN_date_diff'].notna().sum() == 0,0,0,TCN,False
+tmp36,empty,0,403,0,,chac chan,df['tmp36'].notna().sum() == 0,0,0,tmp36,False
+SOCIAL_VERIFIED_actionOut,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_actionOut'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_actionOutVerified,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_actionOutVerified'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_actionIn,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_actionIn'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_actionInVerified,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_actionInVerified'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_friend,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_friend'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_friendVerified,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_friendVerified'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-friend-rate,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-friend-rate'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-out,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-out'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-in,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-in'].notna().sum() == 0,0,0,SOCIAL,False
+SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-total,empty,0,403,0,,chac chan,df['SOCIAL_VERIFIED_SOCIAL_VERIFIED_trusted-activity-rate-total'].notna().sum() == 0,0,0,SOCIAL,False
